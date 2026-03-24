@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RR Editor | Professional Thumbnail Strategist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #0f1012;
+            --accent: #ff3e3e; /* Action Red */
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+        .nav-links a { color: var(--text-dim); text-decoration: none; margin-left: 20px; font-size: 0.9rem; font-weight: 600; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        header {
+            padding: 120px 5% 80px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .badge {
+            background: rgba(255, 62, 62, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; margin: 20px 0; line-height: 1.1; letter-spacing: -2px; }
+        .hero-p { color: var(--text-dim); font-size: 1.2rem; margin-bottom: 40px; }
+
+        /* --- PORTFOLIO GRID --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 40px; text-align: center; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        .work-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .work-card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 20px 40px rgba(255, 62, 62, 0.1); }
+        .img-box { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #222; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .work-card:hover img { transform: scale(1.05); }
+        .card-meta { padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .card-meta h3 { margin: 0; font-size: 1.1rem; }
+        .stats { background: #1a1b1e; padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; color: #4ade80; font-weight: 700; }
+
+        /* --- WHY ME SECTION --- */
+        .features {
+            background: var(--card-bg);
+            padding: 80px 5%;
+            border-radius: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        .f-item h4 { color: var(--accent); margin-bottom: 10px; font-size: 1.2rem; }
+        .f-item p { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* --- CONTACT / DETAILS --- */
+        .contact-section {
+            background: linear-gradient(180deg, var(--bg), #111);
+            padding: 100px 5%;
+            text-align: center;
+            border-radius: 40px 40px 0 0;
+            border: 1px solid var(--border);
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin: 10px;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 62, 62, 0.4); }
+        .details-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            color: var(--text-dim);
+            flex-wrap: wrap;
+        }
+        .detail-item b { color: white; display: block; font-size: 1.2rem; }
+
+        footer { text-align: center; padding: 40px; color: #444; border-top: 1px solid var(--border); }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .details-grid { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">RR<span>EDITOR</span></div>
+    <div class="nav-links">
+        <a href="#work">PORTFOLIO</a>
+        <a href="#details">DETAILS</a>
+        <a href="mailto:your@email.com" style="color:var(--accent)">HIRE ME</a>
+    </div>
+</nav>
+
+<header>
+    <span class="badge">Available for 2026 Projects</span>
+    <h1>I turn your viewers into <span style="color:var(--accent)">clicks.</span></h1>
+    <p class="hero-p">High-performance thumbnail design for Business, Geopolitics, and Documentary creators. Engineered for maximum CTR.</p>
+    <a href="#work" class="btn">View My Work</a>
+</header>
+
+<div class="container">
+    <h2 class="section-title" id="work">My Thumbnails</h2>
+    <div class="grid">
+        <div class="work-card">
+            <div class="img-box"><img src="image.png" alt="Geopolitics"></div>
+            <div class="card-meta">
+                <div>
+                    <p style="margin:0; font-size:0.7rem; color:var(--accent); font-weight:800;">GEOPOLITICS</p>
+                    <h3>The Taiwan Conflict</h3>
+                </div>
+                <div class="stats">+14.2% CTR</div>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <div class="img-box"><img src="TATA.png" alt="Business"></div>
+            <div class="card-meta">
+                <div>
+                    <p style="margin:0; font-size:0.7rem; color:var(--accent); font-weight:800;">BUSINESS</p>
+                    <h3>Tata: The Silent Giant</h3>
+                </div>
+                <div class="stats">1.2M Views</div>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <div class="img-box"><img src="elon.png" alt="Tech"></div>
+            <div class="card-meta">
+                <div>
+                    <p style="margin:0; font-size:0.7rem; color:var(--accent); font-weight:800;">STORYTELLING</p>
+                    <h3>Mars: The Final Frontier</h3>
+                </div>
+                <div class="stats">+9.8% CTR</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="f-item">
+            <h4>Psychological Hooks</h4>
+            <p>I use color theory and curiosity gaps to ensure people can't scroll past your video.</p>
+        </div>
+        <div class="f-item">
+            <h4>Story Integration</h4>
+            <p>I analyze your script to create a visual bridge between the title and the content.</p>
+        </div>
+        <div class="f-item">
+            <h4>Quick Turnaround</h4>
+            <p>24-hour delivery on most projects so you never miss a trending upload window.</p>
+        </div>
+    </div>
+</div>
+
+<section class="contact-section" id="details">
+    <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Let's scale your channel.</h2>
+    <p style="color:var(--text-dim); margin-bottom: 40px;">Currently partnering with 5+ creators worldwide.</p>
+    
+    <div class="details-grid">
+        <div class="detail-item"><b>Based In</b>Bengaluru, India</div>
+        <div class="detail-item"><b>Tools</b>Davinci ,canvas, AI, Blender</div>
+        <div class="detail-item"><b>Email</b>rreditors55@gmail.com.com</div>
+    </div>
+
+    <div style="margin-top: 60px;">
+        <a href="mailto:yourname@example.com" class="btn">Start a Project</a>
+        <p style="font-size: 0.8rem; color: #444; margin-top: 20px;">Or message me on Discord: <b>User#0000</b></p>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 RR Editor Portfolio. Designed for growth.
+</footer>
+
+</body>
+</html>
